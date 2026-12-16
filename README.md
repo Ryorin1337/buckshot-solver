@@ -63,9 +63,9 @@ pnpm test
 pnpm build
 ```
 
-## 部署到 Cloudflare Workers
+## 部署到 Cloudflare Pages
 
-项目使用 Workers Static Assets 托管构建后的静态资源，配置位于 `wrangler.jsonc`：
+项目构建产物为纯静态资源（`dist/`），可直接通过 Wrangler 部署到 Cloudflare Pages（配置位于 `wrangler.jsonc`）：
 
 ```bash
 pnpm deploy

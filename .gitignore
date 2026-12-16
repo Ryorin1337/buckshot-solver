@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.vite/
+.wrangler/
+*.local
+code_artifact.md

@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+:root {
+  /* Warm charcoal steel dark ramp */
+  --bg-deepest: #11100f;
+  --bg-page: #151412;
+  --bg-card: #1b1a17;
+  --bg-raised: #24221f;
+  --bg-hover: #2b2925;
+
+  /* Quiet hairlines derived from primary text */
+  --border-hairline: rgba(239, 233, 222, 0.08);
+  --border-strong: rgba(239, 233, 222, 0.16);
+
+  /* Three text roles only */
+  --text-primary: #efe9de;
+  --text-secondary: #aba499;
+  --text-muted: #8c867c;
+
+  /* Single brass accent for key figure, active breech, and #1 bar */
+  --accent: #c89b4b;
+  --accent-soft: rgba(200, 155, 75, 0.14);
+  --accent-border: rgba(200, 155, 75, 0.36);
+
+  /* Toned semantic roles */
+  --sem-positive: #4cc38a;
+  --sem-negative: #e5484d;
+  --shell-live: #b83c3c;
+  --shell-live-ink: #dc6868;
+  --shell-blank: #476885;
+  --shell-blank-ink: #82aacb;
+
+  /* Single motion curve */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Fonts */
+  --font-sans: "IBM Plex Sans", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button,
+  select {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  button:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.btn-surface {
+  transition: background-color 150ms var(--ease-out),
+    border-color 150ms var(--ease-out),
+    color 150ms var(--ease-out),
+    transform 120ms var(--ease-out);
+}
+
+.btn-surface:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.inset-highlight {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.btn-primary-highlight {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+/* Physical 12-gauge shotgun shell materials (Moment #1) */
+.shell-hull-live {
+  background: linear-gradient(90deg, #8e2c2c 0%, #c14444 36%, #a63434 72%, #7a2323 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 215, 215, 0.22), inset 0 -1px 2px rgba(0, 0, 0, 0.45);
+}
+
+.shell-hull-blank {
+  background: linear-gradient(90deg, #354e66 0%, #527799 36%, #41607c 72%, #2c4155 100%);
+  box-shadow: inset 0 1px 0 rgba(210, 232, 255, 0.18), inset 0 -1px 2px rgba(0, 0, 0, 0.45);
+}
+
+.shell-hull-unknown {
+  background: linear-gradient(90deg, #211f1c 0%, #2e2b27 38%, #262420 74%, #1a1816 100%);
+  box-shadow: inset 0 1px 0 rgba(239, 233, 222, 0.08), inset 0 -1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.shell-brass-live {
+  background: linear-gradient(90deg, #8e692c 0%, #dab062 35%, #b98c3e 72%, #7a5822 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 245, 215, 0.35);
+}
+
+.shell-brass-blank {
+  background: linear-gradient(90deg, #746444 0%, #b19b6f 35%, #917d56 72%, #625337 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 245, 215, 0.22);
+}
+
+.shell-brass-unknown {
+  background: linear-gradient(90deg, #3a3630 0%, #524d45 38%, #423e38 74%, #2f2c27 100%);
+  box-shadow: inset 0 1px 0 rgba(239, 233, 222, 0.12);
+}
+
+@keyframes panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.enter-panel {
+  animation: panel-enter 320ms var(--ease-out) both;
+}
+
+.enter-panel-delay {
+  animation: panel-enter 320ms var(--ease-out) 60ms both;
+}
